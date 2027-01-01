@@ -38,7 +38,7 @@ pnpm run test       # plays all four games in headless Chromium
 pnpm run build      # static site in dist/public/
 ```
 
-The compiled games in `public/qt/` are committed, so the commands above do not need Qt. To change the games, install Qt 6.8.3 (`linux_gcc_64` and `wasm_singlethread`) and Emscripten 3.1.56 under one folder, set `QTWASM_HOME` to it, then run `pnpm run sync:games` and `pnpm run build:qt`. `qt/build.sh` expects `emsdk/`, `qt/`, and a Python `venv/` containing CMake and Ninja in that folder.
+The compiled games in `public/qt/` are committed, so the commands above do not need Qt. To change the games, install Qt 6.8.3 (`linux_gcc_64` and `wasm_singlethread`) and Emscripten 3.1.56 under one folder, set `QTWASM_HOME` to it, then run `pnpm run sync:games` and `pnpm run build:qt`. `qt/build.sh` expects `emsdk/`, `qt/`, and a Python `venv/` containing CMake and Ninja in that folder. Use `BASE_PATH=relative` when building for both the GitHub Pages project URL and the custom-domain root.
 
 ## License
 
@@ -46,7 +46,7 @@ Qt for WebAssembly is available only under GPLv3 or a commercial license. The co
 
 ## Hosting
 
-The production URL is `https://callback-c64-games.myrcurial.com/`. The `Deploy GitHub Pages` workflow builds the site from `main` and publishes `dist/public/`. The repository's Pages settings use GitHub Actions and store the custom domain; a `CNAME` file is not needed for an Actions deployment.
+The GitHub Pages URL is `https://myrcurial.github.io/callback-c64-games/`. The `Deploy GitHub Pages` workflow builds the site from `main` and publishes `dist/public/`. It uses relative asset URLs so the same build works at the GitHub Pages project path and at the eventual custom-domain root, `https://callback-c64-games.myrcurial.com/`. The repository's Pages settings use GitHub Actions; a `CNAME` file is not needed for an Actions deployment.
 
 At Gandi, add this DNS record for the subdomain:
 
@@ -54,7 +54,7 @@ At Gandi, add this DNS record for the subdomain:
 | --- | --- | --- |
 | CNAME | `callback-c64-games` | `myrcurial.github.io` |
 
-After DNS resolves to GitHub Pages and its TLS certificate is ready, enable **Enforce HTTPS** in the repository's **Settings → Pages**.
+After DNS resolves to GitHub Pages, configure `callback-c64-games.myrcurial.com` in the repository's **Settings → Pages**. GitHub can then issue its TLS certificate; enable **Enforce HTTPS** when the certificate is ready.
 
 The first game you open downloads about 19 MB (much less if the host compresses it). The service worker keeps it for later visits.
 

@@ -1,7 +1,8 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-const basePath = normalizeBasePath(process.env.BASE_PATH || '/');
+const requestedBasePath = process.env.BASE_PATH || '/';
+const basePath = requestedBasePath === 'relative' ? './' : normalizeBasePath(requestedBasePath);
 const port = Number(process.env.PORT || 5173);
 
 export default defineConfig({

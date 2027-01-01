@@ -43,7 +43,7 @@ jobs:
       - name: Build static site
         run: pnpm run build
         env:
-          BASE_PATH: /
+          BASE_PATH: relative
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
