@@ -49,15 +49,15 @@ Qt for WebAssembly is available only under GPLv3 or a commercial license. The co
 
 ## Hosting
 
-The GitHub Pages URL is `https://myrcurial.github.io/callback-c64-games/`. The `Deploy GitHub Pages` workflow builds the site from `main` and publishes `dist/public/`. It uses relative asset URLs so the same build works at the GitHub Pages project path and at the eventual custom-domain root, `https://callback-c64-games.myrcurial.com/`. The repository's Pages settings use GitHub Actions; a `CNAME` file is not needed for an Actions deployment.
+The site is live at `https://callback-c64-games.myrcurial.com/`. The `Deploy GitHub Pages` workflow builds it from `main` and publishes `dist/public/`. The old project URL, `https://myrcurial.github.io/callback-c64-games/`, redirects to the custom domain. Asset URLs are relative, so the build works at either path. The repository's Pages settings use GitHub Actions; a `CNAME` file is not needed for an Actions deployment.
 
-At Gandi, add this DNS record for the subdomain:
+The domain is set in the repository's **Settings → Pages** with **Enforce HTTPS** on. Its DNS record at Gandi is:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| CNAME | `callback-c64-games` | `myrcurial.github.io` |
+| CNAME | `callback-c64-games` | `myrcurial.github.io.` |
 
-After DNS resolves to GitHub Pages, configure `callback-c64-games.myrcurial.com` in the repository's **Settings → Pages**. GitHub can then issue its TLS certificate; enable **Enforce HTTPS** when the certificate is ready.
+The trailing dot matters: without it, Gandi appends `myrcurial.com` to the target.
 
 The first game you open downloads about 19 MB (much less if the host compresses it). The service worker keeps it for later visits.
 
