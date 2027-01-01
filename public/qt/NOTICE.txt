@@ -1,0 +1,9 @@
+c64games.wasm, c64games.js and qtloader.js contain Qt 6.8.3 for WebAssembly
+(https://www.qt.io), used under the GNU General Public License version 3
+(https://www.gnu.org/licenses/gpl-3.0.html). This combined program is
+distributed under the GPLv3.
+
+Source for this build: https://github.com/Myrcurial/callback-c64-games
+Qt source: https://download.qt.io/official_releases/qt/6.8/6.8.3/
+
+The games themselves are MIT licensed; see ../games/<name>/LICENSE.

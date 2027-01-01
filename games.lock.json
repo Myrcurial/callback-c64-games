@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "slug": "2048",
+      "title": "C64 2048",
+      "repository": "Myrcurial/harbour-2048-c64",
+      "tag": "v1.0.4",
+      "commit": "5f3ecf67b5469aa3b06d7c67fc03d88ca9264d1e",
+      "status": "ready",
+      "icon": "public/games/2048/icon.png",
+      "iconSource": "icons/128.png"
+    },
+    {
+      "slug": "breakout",
+      "title": "C64 Breakout",
+      "repository": "Myrcurial/harbour-breakout-c64",
+      "tag": "v1.0.6",
+      "commit": "a14d233bc2259352a5ea0a2f135755318a1a4514",
+      "status": "ready",
+      "icon": "public/games/breakout/icon.png",
+      "iconSource": "icons/128.png"
+    },
+    {
+      "slug": "solitaire",
+      "title": "C64 Solitaire",
+      "repository": "Myrcurial/harbour-solitaire-c64",
+      "tag": "v1.0.3",
+      "commit": "50fa7ff132aff1ef7d422ecfff307fd9d54c54e2",
+      "status": "ready",
+      "icon": "public/games/solitaire/icon.png",
+      "iconSource": "icons/128.png"
+    },
+    {
+      "slug": "spaceinvaders",
+      "title": "C64 Space Invaders",
+      "repository": "Myrcurial/harbour-spaceinvaders-c64",
+      "tag": "v1.0.3",
+      "commit": "a5bf0cda4292de70e67da8e852a575df4289c532",
+      "status": "ready",
+      "icon": "public/games/spaceinvaders/icon.png",
+      "iconSource": "icons/128.png"
+    },
+    {
+      "slug": "frogger",
+      "title": "C64 Frogger",
+      "repository": "Myrcurial/harbour-frogger-c64",
+      "tag": null,
+      "commit": null,
+      "status": "pending-upstream-source",
+      "icon": null,
+      "iconSource": null
+    }
+  ]
+}

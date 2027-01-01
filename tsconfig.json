@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src/main.tsx", "src/App.tsx", "src/components/ArcadeCabinet.tsx", "src/components/ArcadeScreen.tsx", "src/components/TouchKeypad.tsx", "src/components/GameViewport.tsx", "src/components/DiskLoading.tsx", "src/components/error-boundary.tsx", "src/games/**/*.ts", "src/audio/**/*.ts"],
+  "exclude": ["node_modules", "dist", "src/components/ui", "src/hooks", "src/lib", "src/pages"]
+}

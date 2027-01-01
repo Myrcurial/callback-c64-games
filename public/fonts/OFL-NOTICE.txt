@@ -1,0 +1,7 @@
+Press Start 2P font
+Copyright (c) 2012, CodeMan38
+Licensed under the SIL Open Font License, Version 1.1.
+
+This font is bundled and used under the SIL Open Font License. The license text
+should accompany the font distribution and can be found at:
+https://openfontlicense.org/open-font-license-official-text/
