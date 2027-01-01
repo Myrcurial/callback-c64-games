@@ -18,7 +18,7 @@ The wooden cabinet, control layout, and loading sequence are original fan-made w
 | --- | --- | --- |
 | 2048 | [harbour-2048-c64](https://github.com/Myrcurial/harbour-2048-c64) | `v1.0.4` |
 | Breakout | [harbour-breakout-c64](https://github.com/Myrcurial/harbour-breakout-c64) | `v1.0.7` |
-| Frogger | [harbour-frogger-c64](https://github.com/Myrcurial/harbour-frogger-c64) | `v1.0.1` |
+| Frogger | [harbour-frogger-c64](https://github.com/Myrcurial/harbour-frogger-c64) | `v1.0.2` |
 | Solitaire | [harbour-solitaire-c64](https://github.com/Myrcurial/harbour-solitaire-c64) | `v1.0.3` |
 | Space Invaders | [harbour-spaceinvaders-c64](https://github.com/Myrcurial/harbour-spaceinvaders-c64) | `v1.0.4` |
 

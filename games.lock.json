@@ -45,8 +45,8 @@
       "slug": "frogger",
       "title": "C64 Frogger",
       "repository": "Myrcurial/harbour-frogger-c64",
-      "tag": "v1.0.1",
-      "commit": "b019c9c7151b330fee679b571dda91cc922bb996",
+      "tag": "v1.0.2",
+      "commit": "5cb104984edf51f6ac4bf58477ca35c4c7afa4dd",
       "status": "ready",
       "icon": "public/games/frogger/icon.png",
       "iconSource": "icons/128.png"
