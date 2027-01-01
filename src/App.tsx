@@ -15,6 +15,12 @@ const availableGames: ArcadeGame[] = [
     descriptor: 'Brick breaker',
   },
   {
+    id: 'frogger',
+    title: 'Frogger',
+    icon: `${import.meta.env.BASE_URL}games/frogger/icon.png`,
+    descriptor: 'Cross the road',
+  },
+  {
     id: 'solitaire',
     title: 'Solitaire',
     icon: `${import.meta.env.BASE_URL}games/solitaire/icon.png`,

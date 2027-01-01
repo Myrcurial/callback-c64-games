@@ -56,7 +56,7 @@ try {
 
   await send('Runtime.enable');
   await send('Page.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width: 402, height: 874, deviceScaleFactor: 1, mobile: false });
+  await send('Emulation.setDeviceMetricsOverride', { width: 393, height: 852, deviceScaleFactor: 1, mobile: true });
   await send('Page.navigate', { url });
   await until('!!document.querySelector(".game-tile")', 'launcher');
   assert.equal(
@@ -84,6 +84,54 @@ try {
     await tap('[data-testid="button-power-cycle"]');
     assert.equal(await evaluate('!!document.querySelector("iframe")'), false, 'reboot removes the game');
   };
+
+  const expandedCatalog = await evaluate(`(() => {
+    const content = document.querySelector('.screen-content');
+    const list = document.querySelector('.game-list');
+    const source = list.querySelector('[data-testid="button-game-frogger"]');
+    for (let i = 1; i <= 4; i++) {
+      const clone = source.cloneNode(true);
+      clone.dataset.testid = 'scroll-test-card-' + i;
+      clone.querySelector('.game-name').textContent = 'Future Game ' + i;
+      list.insertBefore(clone, source);
+    }
+    const viewport = content.getBoundingClientRect();
+    const frogger = source.getBoundingClientRect();
+    return {
+      scrollHeight: content.scrollHeight,
+      clientHeight: content.clientHeight,
+      froggerBottom: frogger.bottom,
+      viewportBottom: viewport.bottom,
+      x: viewport.left + viewport.width / 2,
+      y: viewport.bottom - 12,
+    };
+  })()`);
+  assert.ok(expandedCatalog.scrollHeight > expandedCatalog.clientHeight, 'a longer catalog overflows the phone viewport');
+  assert.ok(expandedCatalog.froggerBottom > expandedCatalog.viewportBottom, 'the delayed Frogger tile starts below the visible catalog');
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: expandedCatalog.x, y: expandedCatalog.y, id: 1 }] });
+  await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: expandedCatalog.x, y: expandedCatalog.y - 220, id: 1 }] });
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await sleep(250);
+  const scrollResult = await evaluate(`(() => {
+    const content = document.querySelector('.screen-content');
+    const tile = document.querySelector('[data-testid="button-game-frogger"]').getBoundingClientRect();
+    const viewport = content.getBoundingClientRect();
+    return { scrollTop: content.scrollTop, tileTop: tile.top, tileBottom: tile.bottom, viewportTop: viewport.top, viewportBottom: viewport.bottom };
+  })()`);
+  assert.ok(scrollResult.scrollTop > 0, 'phone swipe scrolls the catalog');
+  assert.ok(scrollResult.tileTop >= scrollResult.viewportTop - 1 && scrollResult.tileBottom <= scrollResult.viewportBottom + 1, 'scrolling brings the later Frogger tile fully into view');
+
+  // Load Frogger from the scrolled catalog, confirming that a later tile remains selectable.
+  await load('frogger');
+  await key('6');
+  await key('0');
+  await key('9');
+  await key('3');
+  const frogger = await saved('frogger');
+  assert.equal(frogger.frogCol, 7, 'Frogger: 9 hops right');
+  assert.equal(frogger.phosphor, true, 'Frogger: 3 toggles phosphor');
+  await save('frogger-play');
+  await reboot();
 
   await load('2048');
   await save('2048-splash');
@@ -135,7 +183,7 @@ try {
   await key('3');
   const { lives } = await saved('breakout');
   await key('5');
-  assert.equal((await saved('breakout')).lives, lives + 3, 'Breakout: 5 adds three lives');
+  assert.ok((await saved('breakout')).lives <= lives, 'Breakout v1.0.7: 5 is D-pad up, not a life cheat');
   await reboot();
 
   await load('spaceinvaders');
@@ -146,7 +194,7 @@ try {
   await reboot();
 
   assert.deepEqual(errors, []);
-  console.log('All four games load, take keypad input and reboot.');
+  console.log('All five games load, take keypad input and reboot.');
   socket.close();
 } finally {
   chrome.kill();
