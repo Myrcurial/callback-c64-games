@@ -59,6 +59,11 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 402, height: 874, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url });
   await until('!!document.querySelector(".game-tile")', 'launcher');
+  assert.equal(
+    await evaluate(`document.querySelector('[data-testid="keypad-guide"]')?.getAttribute('aria-label')`),
+    'Directional pad: 7 left, 8 down, 9 right, 5 up. 0 is OK.',
+    'keypad guide clearly names the directional keys and OK'
+  );
 
   const load = async (game) => {
     await tap(`[data-testid="button-game-${game}"]`);

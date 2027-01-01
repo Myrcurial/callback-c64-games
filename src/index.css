@@ -203,7 +203,56 @@ button:focus-visible { outline: 2px solid #f5e98c; outline-offset: 3px; }
 .key-primary { color: #1c1810; background: linear-gradient(160deg, #e7ca79, #c6a64e); border-color: #f5dc9f; }
 .key-symbol { color: #f2d49b; background: linear-gradient(160deg, #654225, #3f2818); }
 .key-text { font: 400 clamp(8px, 2.1vw, 11px)/1.45 'Press Start 2P', monospace; }
-.keypad-hint { margin-top: 7px; color: #c6a979; text-align: center; font: 7px ui-monospace, monospace; letter-spacing: .08em; }
+.keypad-guide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 4vw, 24px);
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto 0;
+  padding: 6px 12px;
+  border: 1px solid #e1c38d75;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #332318eF, #21170ff2);
+  box-shadow: inset 0 1px 0 #ffe6b135, 0 3px 0 #2a180e;
+  color: #f1dfb8;
+}
+.keypad-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(32px, 1fr));
+  grid-template-rows: repeat(2, 22px);
+  gap: 3px;
+}
+.guide-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid #d3b47c75;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #68482d, #412a1a);
+  font: 700 11px/1 ui-monospace, monospace;
+}
+.guide-key b { color: #f5e98c; font-size: 13px; }
+.guide-left { grid-column: 1; grid-row: 2; }
+.guide-center { grid-column: 2; grid-row: 2; }
+.guide-right { grid-column: 3; grid-row: 2; }
+.guide-upper { grid-column: 2; grid-row: 1; }
+.keypad-ok { display: flex; align-items: center; gap: 7px; }
+.guide-ok-key {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #f5dc9f;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #e7ca79, #c6a64e);
+  color: #1c1810;
+  font: 700 14px/1 ui-monospace, monospace;
+  box-shadow: inset 0 1px 0 #fff1bf, 0 2px 0 #2a180e;
+}
+.guide-ok-label { color: #f5e98c; font: 700 12px/1 ui-monospace, monospace; white-space: nowrap; }
 .home-indicator { width: 29%; height: 4px; margin: 9px auto 0; border-radius: 4px; background: #e1c38d8a; }
 .cabinet-footer { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; padding-top: 7px; color: #b38e5b; font: 7px ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; }
 .error-fallback { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: #211a12; color: #f0e2bb; text-align: center; font: 12px/1.7 ui-monospace, monospace; }
@@ -219,7 +268,7 @@ button:focus-visible { outline: 2px solid #f5e98c; outline-offset: 3px; }
   .key { min-height: 28px; }
   .home-indicator { margin-top: 6px; }
   .console-label { padding-bottom: 5px; }
-  .keypad-hint { margin-top: 5px; }
+  .keypad-guide { margin-top: 6px; padding: 5px 10px; }
   .cabinet-footer { font-size: 6px; padding-top: 5px; }
 }
 @media (max-width: 520px) {
@@ -235,7 +284,13 @@ button:focus-visible { outline: 2px solid #f5e98c; outline-offset: 3px; }
   .cabinet-console { padding-top: 5px; }
   .console-label { padding-bottom: 4px; font-size: 7px; }
   .key { min-height: clamp(23px, 3.9vh, 34px); }
-  .keypad-hint { margin-top: 4px; }
+  .keypad-guide { margin-top: 5px; padding: 4px 8px; }
+  .keypad-dpad { grid-template-columns: repeat(3, minmax(27px, 1fr)); grid-template-rows: repeat(2, 19px); gap: 2px; }
+  .guide-key { gap: 2px; font-size: 10px; }
+  .guide-key b { font-size: 12px; }
+  .keypad-ok { gap: 5px; }
+  .guide-ok-key { width: 26px; height: 26px; font-size: 12px; }
+  .guide-ok-label { font-size: 11px; }
   .home-indicator { margin-top: 5px; }
   .cabinet-footer { padding-top: 5px; }
 }
@@ -249,7 +304,7 @@ button:focus-visible { outline: 2px solid #f5e98c; outline-offset: 3px; }
   .header-controls { flex-direction: column; align-items: flex-end; gap: 3px; }
   .brand-lockup { gap: 0; }
   .brand-name { font-size: 6px; letter-spacing: 0; }
-  .brand-kicker, .cabinet-footer, .keypad-hint, .home-indicator { display: none; }
+  .brand-kicker, .cabinet-footer, .home-indicator { display: none; }
   .power-indicator { font-size: 6px; }
   .power-cycle { min-width: 0; padding: 4px 7px; font-size: 7px; }
   .screen-frame { flex: 0 0 auto; width: calc(100% - 12px); aspect-ratio: 3 / 4; padding: 3px; }
@@ -259,6 +314,12 @@ button:focus-visible { outline: 2px solid #f5e98c; outline-offset: 3px; }
   .keypad { gap: 2px; }
   .key { min-height: 16px; border-radius: 3px; box-shadow: inset 0 1px 0 #ffe6b14f, 0 2px 0 #2a180e; }
   .key-text { font-size: 6px; }
+  .keypad-guide { margin-top: 4px; padding: 3px 7px; gap: 10px; }
+  .keypad-dpad { grid-template-columns: repeat(3, minmax(24px, 1fr)); grid-template-rows: repeat(2, 16px); gap: 2px; }
+  .guide-key { font-size: 9px; }
+  .guide-key b { font-size: 10px; }
+  .guide-ok-key { width: 22px; height: 22px; font-size: 10px; }
+  .guide-ok-label { font-size: 10px; }
   .game-list { margin-top: 4px; gap: 3px; }
   .game-tile { min-height: 50px; flex-direction: row; gap: 3px; padding: 3px; }
   .game-icon { width: 23px; height: 23px; }
