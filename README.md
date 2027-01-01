@@ -4,7 +4,7 @@ A mobile-first browser cabinet for independently developed games made for the Co
 
 | Browser render | iOS Safari |
 | --- | --- |
-| ![C64 Callback Games in a desktop browser](docs/callback-cabinet.jpg) | ![C64 Callback Games in iOS Safari](docs/callback-cabinet-ios.png) |
+| <img src="docs/callback-cabinet.jpg" alt="C64 Callback Games in a desktop browser" height="640"> | <img src="docs/callback-cabinet-ios.png" alt="C64 Callback Games in iOS Safari" height="640"> |
 
 There is no account or game server. Game state, scores, and sound preference stay in the current browser's local storage.
 
@@ -17,11 +17,10 @@ The wooden cabinet, control layout, and loading sequence are original fan-made w
 | Game | Upstream project | Pinned version |
 | --- | --- | --- |
 | 2048 | [harbour-2048-c64](https://github.com/Myrcurial/harbour-2048-c64) | `v1.0.4` |
-| Breakout | [harbour-breakout-c64](https://github.com/Myrcurial/harbour-breakout-c64) | `v1.0.6` |
+| Breakout | [harbour-breakout-c64](https://github.com/Myrcurial/harbour-breakout-c64) | `v1.0.7` |
+| Frogger | [harbour-frogger-c64](https://github.com/Myrcurial/harbour-frogger-c64) | `v1.0.1` |
 | Solitaire | [harbour-solitaire-c64](https://github.com/Myrcurial/harbour-solitaire-c64) | `v1.0.3` |
-| Space Invaders | [harbour-spaceinvaders-c64](https://github.com/Myrcurial/harbour-spaceinvaders-c64) | `v1.0.3` |
-
-Frogger is listed as pending in `games.lock.json`. Its upstream source and icon are not available yet, so the launcher does not show a placeholder game.
+| Space Invaders | [harbour-spaceinvaders-c64](https://github.com/Myrcurial/harbour-spaceinvaders-c64) | `v1.0.4` |
 
 `scripts/sync-games.mjs` copies each game's QML, sounds, icon, and MIT license from the exact commit in `games.lock.json`. The one source change is in Solitaire: its `bottom()` function is renamed because Qt 6 reserves that name.
 
@@ -29,14 +28,16 @@ Frogger is listed as pending in `games.lock.json`. Its upstream source and icon 
 
 The on-screen keypad sends `1`–`9`, `*`, `0`, and `#` to the running game as key events, so the controls are the ones in each game's README. Arrow keys and Enter on a physical keyboard work as the Callback D-pad and OK. **6** inserts a credit. On the game list, `#` mutes the disk loading sound. **reboot** unloads the game and returns to the list; saved progress stays.
 
-Breakout starts in keypad mode in the browser. Press `*` to switch between keypad and tilt control. The cabinet's keypad guide shows the directional keys and `0 = OK`.
+Breakout starts in keypad mode in the browser. Press `*` to switch between keypad and tilt control. The cabinet's keypad guide shows the directional keys and `0 = OK`; `5` is D-pad up, while `6` inserts a credit.
+
+Frogger uses the D-pad to hop: `5` up, `7` left, `8` down, and `9` right. Press `6` for a credit, `0` to start or confirm, `4` for high scores, `3` to change phosphor color, and `#` to mute game sounds.
 
 ## Run, build, and test
 
 ```sh
 pnpm install
 pnpm run dev        # preview
-pnpm run test       # plays all four games in headless Chromium
+pnpm run test       # plays all five games in headless Chromium
 pnpm run build      # static site in dist/public/
 ```
 
@@ -62,7 +63,7 @@ The first game you open downloads about 19 MB (much less if the host compresses 
 
 ## Adding a game
 
-1. Add its repository, tag, commit SHA, and icon path to `games.lock.json`.
+1. Add its repository, release tag, full commit SHA, and icon path to `games.lock.json`.
 2. Run `pnpm run sync:games`.
-3. Add its sound names to `src/audio/gameSounds.ts` and its tile to `src/App.tsx`.
-4. Run `pnpm run build:qt`, add it to `tests/browser.mjs`, and run `pnpm run test`.
+3. Add its tile to `src/App.tsx` and map its sound names in `src/audio/gameSounds.ts`.
+4. Run `pnpm run build:qt`, add loading and control coverage to `tests/browser.mjs`, then run `pnpm run test`.

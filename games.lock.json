@@ -15,8 +15,8 @@
       "slug": "breakout",
       "title": "C64 Breakout",
       "repository": "Myrcurial/harbour-breakout-c64",
-      "tag": "v1.0.6",
-      "commit": "a14d233bc2259352a5ea0a2f135755318a1a4514",
+      "tag": "v1.0.7",
+      "commit": "b2e609081ee7ae4d03d9f0e6b2e1ebcba51d2124",
       "status": "ready",
       "icon": "public/games/breakout/icon.png",
       "iconSource": "icons/128.png"
@@ -35,8 +35,8 @@
       "slug": "spaceinvaders",
       "title": "C64 Space Invaders",
       "repository": "Myrcurial/harbour-spaceinvaders-c64",
-      "tag": "v1.0.3",
-      "commit": "a5bf0cda4292de70e67da8e852a575df4289c532",
+      "tag": "v1.0.4",
+      "commit": "4e79a275f5cd7db271c409b864aa327b3e3ae4cc",
       "status": "ready",
       "icon": "public/games/spaceinvaders/icon.png",
       "iconSource": "icons/128.png"
@@ -45,11 +45,11 @@
       "slug": "frogger",
       "title": "C64 Frogger",
       "repository": "Myrcurial/harbour-frogger-c64",
-      "tag": null,
-      "commit": null,
-      "status": "pending-upstream-source",
-      "icon": null,
-      "iconSource": null
+      "tag": "v1.0.1",
+      "commit": "b019c9c7151b330fee679b571dda91cc922bb996",
+      "status": "ready",
+      "icon": "public/games/frogger/icon.png",
+      "iconSource": "icons/128.png"
     }
   ]
 }
