@@ -51,14 +51,6 @@ Qt for WebAssembly is available only under GPLv3 or a commercial license. The co
 
 The site is live at `https://callback-c64-games.myrcurial.com/`. The `Deploy GitHub Pages` workflow builds it from `main` and publishes `dist/public/`. The old project URL, `https://myrcurial.github.io/callback-c64-games/`, redirects to the custom domain. Asset URLs are relative, so the build works at either path. The repository's Pages settings use GitHub Actions; a `CNAME` file is not needed for an Actions deployment.
 
-The domain is set in the repository's **Settings → Pages** with **Enforce HTTPS** on. Its DNS record at Gandi is:
-
-| Type | Name | Value |
-| --- | --- | --- |
-| CNAME | `callback-c64-games` | `myrcurial.github.io.` |
-
-The trailing dot matters: without it, Gandi appends `myrcurial.com` to the target.
-
 The first game you open downloads about 19 MB (much less if the host compresses it). The service worker keeps it for later visits.
 
 ## Adding a game
