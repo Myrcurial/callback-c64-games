@@ -2,7 +2,9 @@
 
 A mobile-first browser cabinet for independently developed games made for the Commodore Callback. Its 3:4 display follows the games' 480×640 screen proportions inside a 1:2 screen-and-keypad cabinet, while each game's own playfield keeps its original aspect ratio. It works on phones and resized desktop browsers, uses the games' repository icons, and runs as an installable PWA with an offline shell after the first visit.
 
-![The C64 Callback Games browser cabinet](docs/callback-cabinet.jpg)
+| Browser render | iOS Safari |
+| --- | --- |
+| ![C64 Callback Games in a desktop browser](docs/callback-cabinet.jpg) | ![C64 Callback Games in iOS Safari](docs/callback-cabinet-ios.png) |
 
 There is no account or game server. Game state, scores, and sound preference stay in the current browser's local storage.
 
