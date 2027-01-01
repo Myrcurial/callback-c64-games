@@ -46,7 +46,23 @@ export function TouchKeypad({ onKeyInput }: TouchKeypadProps) {
           </button>
         ))}
       </div>
-      <div className="keypad-hint" aria-hidden="true">D-pad keys: 5 · 7 · 8 · 9</div>
+      <div
+        className="keypad-guide"
+        role="note"
+        aria-label="Directional pad: 7 left, 8 down, 9 right, 5 up. 0 is OK."
+        data-testid="keypad-guide"
+      >
+        <div className="keypad-dpad" aria-hidden="true">
+          <span className="guide-key guide-left">7 <b>←</b></span>
+          <span className="guide-key guide-center">8 <b>↓</b></span>
+          <span className="guide-key guide-right">9 <b>→</b></span>
+          <span className="guide-key guide-upper">5 <b>↑</b></span>
+        </div>
+        <div className="keypad-ok" aria-hidden="true">
+          <span className="guide-ok-key">0</span>
+          <span className="guide-ok-label">= OK</span>
+        </div>
+      </div>
       <div className="home-indicator" aria-hidden="true" />
     </section>
   );

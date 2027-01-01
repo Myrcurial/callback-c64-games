@@ -2,7 +2,7 @@
 
 A mobile-first browser cabinet for independently developed games made for the Commodore Callback. Its 3:4 display follows the games' 480×640 screen proportions inside a 1:2 screen-and-keypad cabinet, while each game's own playfield keeps its original aspect ratio. It works on phones and resized desktop browsers, uses the games' repository icons, and runs as an installable PWA with an offline shell after the first visit.
 
-![The C64 Callback Games browser cabinet](docs/callback-cabinet.png)
+![The C64 Callback Games browser cabinet](docs/callback-cabinet.jpg)
 
 There is no account or game server. Game state, scores, and sound preference stay in the current browser's local storage.
 
@@ -27,7 +27,7 @@ Frogger is listed as pending in `games.lock.json`. Its upstream source and icon 
 
 The on-screen keypad sends `1`–`9`, `*`, `0`, and `#` to the running game as key events, so the controls are the ones in each game's README. Arrow keys and Enter on a physical keyboard work as the Callback D-pad and OK. **6** inserts a credit. On the game list, `#` mutes the disk loading sound. **reboot** unloads the game and returns to the list; saved progress stays.
 
-Breakout starts in keypad mode in the browser. Press `*` for tilt control; iOS asks for motion access.
+Breakout starts in keypad mode in the browser. Press `*` to switch between keypad and tilt control. The cabinet's keypad guide shows the directional keys and `0 = OK`.
 
 ## Run, build, and test
 
